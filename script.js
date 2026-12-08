@@ -22,8 +22,10 @@ sections.forEach((section) => {
     observer.observe(section);
 });
 
-// Contact form
+
+// Contact Form
 document.getElementById("contactForm").addEventListener("submit", function(event) {
+
     event.preventDefault();
 
     const name = document.getElementById("name").value;
@@ -36,33 +38,57 @@ document.getElementById("contactForm").addEventListener("submit", function(event
     const mailLink = `mailto:kaviyarasiselvaraj07@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
 
     window.location.href = mailLink;
+
 });
 
-// Fetch projects from Flask backend
-fetch("http://127.0.0.1:5000/projects")
-    .then(response => response.json())
-    .then(projects => {
 
-        const container = document.getElementById("projects-container");
+// Projects Data
+const projects = [
 
-        container.innerHTML = "";
+    {
+        title: "Hospital Management System",
+        description: "Developed a Hospital Management System using Python to manage hospital-related information and improve data management.",
+        technologies: "Python"
+    },
 
-        projects.forEach(project => {
+    {
+        title: "AI-Based Fall Detection Wristband",
+        description: "Developed a fall detection wristband concept to improve elderly safety through fall detection and emergency alerts.",
+        technologies: "AI, IoT"
+    },
 
-            const card = document.createElement("div");
-            card.classList.add("project-card");
+    {
+        title: "Digital Wallet with Transaction History",
+        description: "Developed a digital wallet database system to manage user wallets, payment details and transaction history.",
+        technologies: "Database, SQL"
+    },
 
-            card.innerHTML = `
-                <h3>${project.title}</h3>
-                <p>${project.description}</p>
-                <p><strong>Technologies:</strong> ${project.technologies}</p>
-            `;
+    {
+        title: "IoT-Enabled Smart Health Monitoring and Emergency Alert System",
+        description: "Developed an IoT-based smart health monitoring system with AI-based anomaly prediction to support health monitoring and emergency alerts.",
+        technologies: "IoT, AI, Python"
+    }
 
-            container.appendChild(card);
+];
 
-        });
 
-    })
-    .catch(error => {
-        console.error("Error fetching projects:", error);
-    });
+// Display Projects
+const container = document.getElementById("projects-container");
+
+container.innerHTML = "";
+
+projects.forEach(project => {
+
+    const card = document.createElement("div");
+
+    card.classList.add("project-card");
+
+    card.innerHTML = `
+        <h3>${project.title}</h3>
+        <p>${project.description}</p>
+        <p><strong>Technologies:</strong> ${project.technologies}</p>
+    `;
+
+    container.appendChild(card);
+
+});
