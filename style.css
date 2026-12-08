@@ -1,0 +1,488 @@
+
+/* Remove default spacing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Overall page */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0f172a;
+    color: white;
+}
+
+/* Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background-color: #111827;
+}
+
+.logo {
+    color: #38bdf8;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+}
+
+.navbar a:hover {
+    color: #38bdf8;
+}
+
+/* Home section */
+.home {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px 10%;
+    gap: 40px;
+}
+
+.home-content {
+    max-width: 650px;
+}
+
+.home-content h1 {
+    font-size: 50px;
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.home-content h2 {
+    margin-bottom: 20px;
+}
+
+.home-content p {
+    max-width: 600px;
+    line-height: 1.8;
+    color: #cbd5e1;
+}
+
+/* Profile Image */
+.profile-image img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #38bdf8;
+}
+
+/* Button */
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+    background-color: #38bdf8;
+    color: #0f172a;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: white;
+}
+
+/* All sections */
+section:not(.home) {
+    padding: 70px 10%;
+}
+
+section h2 {
+    color: #38bdf8;
+    margin-bottom: 25px;
+}
+
+section p {
+    line-height: 1.8;
+    color: #cbd5e1;
+}
+
+/* Skills */
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skill-list span {
+    background-color: #1e293b;
+    padding: 12px 20px;
+    border-radius: 8px;
+}
+
+/* Projects and Achievements */
+.project-card {
+    background-color: #1e293b;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.project-card h3 {
+    margin-bottom: 15px;
+    color: #38bdf8;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Contact */
+#contact a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+#contact a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    background-color: #111827;
+    color: #94a3b8;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .home {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .home-content h1 {
+        font-size: 35px;
+    }
+
+    .profile-image img {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Home text animation */
+.home-content {
+    animation: slideLeft 1.2s ease;
+}
+
+/* Profile image animation */
+.profile-image {
+    animation: slideRight 1.2s ease;
+}
+
+.profile-image img {
+    box-shadow: 0 0 25px #38bdf8;
+    transition: 0.4s;
+}
+
+.profile-image img:hover {
+    transform: scale(1.08);
+}
+
+/* Project hover animation */
+.project-card {
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px #38bdf8;
+}
+
+/* Skill hover animation */
+.skill-list span {
+    transition: 0.3s;
+}
+
+.skill-list span:hover {
+    background-color: #38bdf8;
+    color: #0f172a;
+    transform: scale(1.1);
+}
+
+/* Slide left */
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Slide right */
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Scroll reveal animation */
+section:not(.home) {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+section:not(.home).show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Education Section */
+#education .project-card {
+    border-left: 4px solid #38bdf8;
+}
+
+#education .project-card:hover {
+    transform: translateY(-5px);
+}
+
+.contact {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.contact h2 {
+    color: #38bdf8;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.contact-text {
+    color: #cbd5e1;
+    margin-bottom: 30px;
+}
+
+#contactForm {
+    max-width: 600px;
+    margin: auto;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 15px;
+    background: #1e293b;
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    box-shadow: 0 0 10px #38bdf8;
+}
+
+.input-group textarea {
+    resize: vertical;
+}
+
+#contactForm button {
+    padding: 14px 30px;
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#contactForm button:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+#formStatus {
+    margin-top: 20px;
+    color: #38bdf8;
+}
+
+.contact {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.contact h2 {
+    color: #38bdf8;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.contact-text {
+    color: #cbd5e1;
+    margin-bottom: 40px;
+}
+
+.contact-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    text-align: left;
+}
+
+.contact-info,
+.contact-form {
+    flex: 1;
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+}
+
+.contact-info h3,
+.contact-form h3 {
+    color: #38bdf8;
+    margin-bottom: 25px;
+}
+
+.info-item {
+    margin-bottom: 22px;
+}
+
+.info-item h4 {
+    color: #38bdf8;
+    margin-bottom: 7px;
+}
+
+.info-item p,
+.info-item a {
+    color: #cbd5e1;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.info-item a:hover {
+    color: #38bdf8;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 18px;
+    background: #0f172a;
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    padding: 13px 25px;
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-form button:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .contact-container {
+        flex-direction: column;
+    }
+
+    .contact-info,
+    .contact-form {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* Services Section */
+
+.services-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.service-card {
+    flex: 1;
+    min-width: 200px;
+    background-color: #1e293b;
+    padding: 30px;
+    border-radius: 10px;
+    transition: 0.4s;
+}
+
+.service-card h3 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    line-height: 1.8;
+    color: #cbd5e1;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px #38bdf8;
+}
+
