@@ -10,9 +10,7 @@ const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
 
         if (entry.isIntersecting) {
-
             entry.target.classList.add("show");
-
         }
 
     });
@@ -21,11 +19,10 @@ const observer = new IntersectionObserver((entries) => {
 
 // Observe each section
 sections.forEach((section) => {
-
     observer.observe(section);
-
 });
 
+// Contact form
 document.getElementById("contactForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -53,14 +50,11 @@ fetch("http://127.0.0.1:5000/projects")
         projects.forEach(project => {
 
             const card = document.createElement("div");
-
             card.classList.add("project-card");
 
             card.innerHTML = `
                 <h3>${project.title}</h3>
-
                 <p>${project.description}</p>
-
                 <p><strong>Technologies:</strong> ${project.technologies}</p>
             `;
 
