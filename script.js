@@ -24,71 +24,88 @@ sections.forEach((section) => {
 
 
 // Contact Form
-document.getElementById("contactForm").addEventListener("submit", function(event) {
+const contactForm = document.getElementById("contactForm");
 
-    event.preventDefault();
+if (contactForm) {
 
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const subject = document.getElementById("subject").value;
-    const message = document.getElementById("message").value;
+    contactForm.addEventListener("submit", function(event) {
 
-    const mailBody = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+        event.preventDefault();
 
-    const mailLink = `mailto:kaviyarasiselvaraj07@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const subject = document.getElementById("subject").value;
+        const message = document.getElementById("message").value;
 
-    window.location.href = mailLink;
+        const mailBody = `Name: ${name}\nEmail: ${email}\n\n${message}`;
 
-});
+        const mailLink = `mailto:kaviyarasiselvaraj07@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
 
+        window.location.href = mailLink;
 
-// Projects Data
-const projects = [
+    });
 
-    {
-        title: "Hospital Management System",
-        description: "Developed a Hospital Management System using Python to manage hospital-related information and improve data management.",
-        technologies: "Python"
-    },
-
-    {
-        title: "AI-Based Fall Detection Wristband",
-        description: "Developed a fall detection wristband concept to improve elderly safety through fall detection and emergency alerts.",
-        technologies: "AI, IoT"
-    },
-
-    {
-        title: "Digital Wallet with Transaction History",
-        description: "Developed a digital wallet database system to manage user wallets, payment details and transaction history.",
-        technologies: "Database, SQL"
-    },
-
-    {
-        title: "IoT-Enabled Smart Health Monitoring and Emergency Alert System",
-        description: "Developed an IoT-based smart health monitoring system with AI-based anomaly prediction to support health monitoring and emergency alerts.",
-        technologies: "IoT, AI, Python"
-    }
-
-];
+}
 
 
-// Display Projects
+// Fetch Projects from Flask Backend
 const container = document.getElementById("projects-container");
 
-container.innerHTML = "";
+if (container) {
 
-projects.forEach(project => {
+    fetch("http://127.0.0.1:5000/projects")
 
-    const card = document.createElement("div");
+        .then(response => {
 
-    card.classList.add("project-card");
+            if (!response.ok) {
+                throw new Error("Failed to fetch projects");
+            }
 
-    card.innerHTML = `
-        <h3>${project.title}</h3>
-        <p>${project.description}</p>
-        <p><strong>Technologies:</strong> ${project.technologies}</p>
-    `;
+            return response.json();
 
-    container.appendChild(card);
+        })
 
-});
+        .then(projects => {
+
+            container.innerHTML = "";
+
+            projects.forEach(project => {
+
+                const card = document.createElement("div");
+                card.classList.add("project-card");
+
+                const title = document.createElement("h3");
+                title.textContent = project.title;
+
+                const description = document.createElement("p");
+                description.textContent = project.description;
+
+                const technologies = document.createElement("p");
+
+                const strong = document.createElement("strong");
+                strong.textContent = "Technologies: ";
+
+                technologies.appendChild(strong);
+                technologies.appendChild(
+                    document.createTextNode(project.technologies || "")
+                );
+
+                card.appendChild(title);
+                card.appendChild(description);
+                card.appendChild(technologies);
+
+                container.appendChild(card);
+
+            });
+
+        })
+
+        .catch(error => {
+
+            console.error("Error fetching projects:", error);
+
+            container.innerHTML = "<p>Unable to load projects. Please try again later.</p>";
+
+        });
+
+}

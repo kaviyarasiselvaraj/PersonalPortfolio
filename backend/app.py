@@ -1,16 +1,20 @@
 
 from flask import Flask, jsonify
-import mysql.connector
 from flask_cors import CORS
+from dotenv import load_dotenv
+import mysql.connector
+import os
+
+load_dotenv()
 
 app = Flask(__name__)
 CORS(app)
 
 db = mysql.connector.connect(
-    host="localhost",
-    user="root",
-    password="Kavi@2007",
-    database="portfolio_db"
+    host=os.getenv("DB_HOST"),
+    user=os.getenv("DB_USER"),
+    password=os.getenv("DB_PASSWORD"),
+    database=os.getenv("DB_NAME")
 )
 
 @app.route("/")
@@ -20,13 +24,9 @@ def home():
 @app.route("/projects")
 def get_projects():
     cursor = db.cursor(dictionary=True)
-
     cursor.execute("SELECT * FROM projects")
-
     projects = cursor.fetchall()
-
     cursor.close()
-
     return jsonify(projects)
 
 if __name__ == "__main__":
