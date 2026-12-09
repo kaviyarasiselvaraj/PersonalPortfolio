@@ -23,19 +23,44 @@ sections.forEach((section) => {
 const contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
-    contactForm.addEventListener("submit", function(event) {
+    contactForm.addEventListener("submit", async function(event) {
         event.preventDefault();
 
-        const name = document.getElementById("name").value;
-        const email = document.getElementById("email").value;
-        const subject = document.getElementById("subject").value;
-        const message = document.getElementById("message").value;
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const subject = document.getElementById("subject").value.trim();
+        const message = document.getElementById("message").value.trim();
 
-        const mailBody = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+        try {
+            const response = await fetch(
+                "https://personalportfolio-2zfh.onrender.com/contact",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        subject: subject,
+                        message: message
+                    })
+                }
+            );
 
-        const mailLink = `mailto:kaviyarasiselvaraj07@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
+            const result = await response.json();
 
-        window.location.href = mailLink;
+            if (!response.ok) {
+                throw new Error(result.error || "Unable to send message");
+            }
+
+            alert("Message sent successfully!");
+            contactForm.reset();
+
+        } catch (error) {
+            console.error("Contact form error:", error);
+            alert("Unable to send message. Please try again later.");
+        }
     });
 }
 

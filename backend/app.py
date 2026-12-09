@@ -1,5 +1,5 @@
 
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 from flask_cors import CORS
 from dotenv import load_dotenv
 import mysql.connector
@@ -49,6 +49,59 @@ def get_projects():
     except mysql.connector.Error:
         app.logger.exception("Database error while fetching projects")
         return jsonify({"error": "Unable to fetch projects"}), 500
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+
+@app.route("/contact", methods=["POST"])
+def save_contact():
+    connection = None
+    cursor = None
+
+    try:
+        data = request.get_json(silent=True) or {}
+
+        name = data.get("name", "").strip()
+        email = data.get("email", "").strip()
+        subject = data.get("subject", "").strip()
+        message = data.get("message", "").strip()
+
+        if not all([name, email, subject, message]):
+            return jsonify({
+                "error": "Please fill all fields"
+            }), 400
+
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        query = """
+            INSERT INTO contact_messages
+            (name, email, subject, message)
+            VALUES (%s, %s, %s, %s)
+        """
+
+        cursor.execute(query, (name, email, subject, message))
+        connection.commit()
+
+        return jsonify({
+            "success": True,
+            "message": "Message sent successfully!"
+        }), 201
+
+    except mysql.connector.Error:
+        app.logger.exception("Database error while saving contact message")
+
+        if connection:
+            connection.rollback()
+
+        return jsonify({
+            "error": "Unable to send message. Please try again."
+        }), 500
 
     finally:
         if cursor:
