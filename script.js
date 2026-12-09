@@ -53,7 +53,7 @@ const container = document.getElementById("projects-container");
 
 if (container) {
 
-    fetch("http://127.0.0.1:5000/projects")
+    fetch("https://personalportfolio-2zfh.onrender.com/projects")
 
         .then(response => {
 
